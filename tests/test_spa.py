@@ -13,7 +13,7 @@ def test_spa(simplehttpserver):
         models = page.inner_text("#models-autocomplete-list")
         assert "TP-Link Archer A7 v5" in models
 
-        locator = page.locator("xpath=/html/body/div/div/p")
+        locator = page.locator("#start-msg")
         expect(locator).to_contain_text('Type the name or model of your device')
 
         page.select_option("#languages-select", "Deutsch (German)")
