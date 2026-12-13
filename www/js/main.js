@@ -1,4 +1,4 @@
-import { $, show, showAlert } from "./utils.js";
+import { $, snapshotWarning, show, showAlert } from "./utils.js";
 import { initTranslation } from "./translation.js";
 import { createAsuRequestBuilder } from "./asu.js";
 import { updateImages } from "./images.js";
@@ -162,8 +162,14 @@ async function init() {
 
   const asuButton = $("#asu-request-build");
   if (asuButton) {
-    asuButton.addEventListener("click", (e) => {
+    asuButton.addEventListener("click", async (e) => {
       e.preventDefault();
+      if (RegExp(/snapshot/, "i").test($("#versions").value)) {
+        const result = await snapshotWarning();
+        if (result === "cancel") {
+          return;
+        }
+      }
       buildAsuRequest();
     });
   }

@@ -79,10 +79,25 @@
 
     <div id="alert" class="hide"></div>
 
+    <div class="snapshot-warning-overlay" id="snapshot-warning">
+      <div class="snapshot-warning-box">
+        <p>WARNING!</p>
+        <p></p>
+        <p>You are requesting a build for an unstable SNAPSHOT version.</p>
+        <p>
+          Ensure that you have made a proper backup of your configuration before
+          performing sysupgrade.
+        </p>
+
+        <button id="proceedBtn">Proceed</button>
+        <button id="cancelBtn">Cancel</button>
+      </div>
+    </div>
+
     <div class="container">
       <div>
         <h2 class="tr-load">Download OpenWrt Firmware for your Device</h2>
-        <p class="tr-message">
+        <p class="tr-message" id="start-msg">
           Type the name or model of your device, then select a stable build or
           the nightly "snapshot" build.
         </p>
