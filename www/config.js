@@ -14,7 +14,7 @@ var config = {
   image_url: "../misc",
 
   // Insert snapshot versions (optional)
-  //show_snapshots: true,
+  show_snapshots: true,
 
   // Info link URL (optional)
   info_url: "https://openwrt.org/start?do=search&id=toh&q={title} @toh",
