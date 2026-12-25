@@ -53,3 +53,36 @@ export function append(parent, tag) {
   parent.appendChild(element);
   return element;
 }
+
+export function snapshotWarning() {
+  return new Promise((resolve) => {
+    const modal = document.getElementById("snapshot-warning");
+    const proceedBtn = document.getElementById("proceed-button");
+    const cancelBtn = document.getElementById("cancel-button");
+
+    modal.classList.add("active");
+    proceedBtn.focus();
+
+    function close(result) {
+      modal.classList.remove("active");
+      proceedBtn.removeEventListener("click", onOk);
+      cancelBtn.removeEventListener("click", onCancel);
+      modal.removeEventListener("click", onOverlay);
+      resolve(result);
+    }
+
+    function onOk() {
+      close("proceed");
+    }
+    function onCancel() {
+      close("cancel");
+    }
+    function onOverlay(e) {
+      if (e.target === modal) close("cancel");
+    }
+
+    proceedBtn.addEventListener("click", onOk);
+    cancelBtn.addEventListener("click", onCancel);
+    modal.addEventListener("click", onOverlay);
+  });
+}

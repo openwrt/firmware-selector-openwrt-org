@@ -1,4 +1,9 @@
 {
+    "tr-warning": "WARNING!",
+    "tr-snapshot": "You are requesting a build for an unstable SNAPSHOT version.",
+    "tr-backup": "Ensure that you have made a proper backup of your configuration before performing sysupgrade.",
+    "tr-proceed": "Proceed",
+    "tr-cancel": "Cancel",
     "tr-latest-releases": "Latest",
     "tr-feedback-link": "Feedback",
     "tr-server-link": "All Downloads",
