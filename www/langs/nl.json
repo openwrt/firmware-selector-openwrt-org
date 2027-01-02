@@ -40,5 +40,10 @@
     "tr-build-successful": "Samenstelling (build): succes",
     "tr-packages": "Geïnstalleerde pakketten",
     "tr-defaults": "Script om uit te voeren bij de eerste keer opstarten (uci-defaults)",
-    "tr-latest-releases": "Laatste"
+    "tr-latest-releases": "Laatste",
+    "tr-started": "Build gestart",
+    "tr-queued": "Aanvraag is in build-queue",
+    "tr-validate-revision": "Revision valideren",
+    "tr-validate-manifest": "Manifest valideren",
+    "tr-container-setup": "Container inrichten"
 }
